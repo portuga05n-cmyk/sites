@@ -43,7 +43,8 @@ async function main() {
     { name: "Licença Software Pro", slug: "licenca-software-pro", description: "Licença vitalícia do software profissional. Chave entregue automaticamente.", price: 4990, cost: 1500, stock: 0, categoryId: null, badge: null, featured: false },
   ];
 
-  for (const dp of demoProducts) {
+  // Produtos demo só na primeira instalação, para não voltarem a cada deploy.
+  for (const dp of existing.length ? [] : demoProducts) {
     const [ex] = await db.select().from(products).where(eq(products.slug, dp.slug)).limit(1);
     if (!ex) {
       const [p] = await db.insert(products).values({ ...dp, deliveryType: "auto" }).returning();
